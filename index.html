@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+        
+        <!--password container-->
+       <div class="password-container">
+          <input type="text"  readonly id="password" />
+           <i class="far fa-copy" id="copy-btn" title="Copy to clipboard"></i>
+       </div>
+
+        <!--options-->  
+      <div class="options">
+       
+        <!--password length-->
+        <div class="option">
+            <label for="length">Password Length</label>
+            
+            <div class="range-container">
+                <input type="range" id="length" min="6" max="24" value="12">
+                <span id="length-value">12</span>
+            </div>
+        </div>
+       <br>
+        <!--include uppercase-->
+          <div class="option">
+            <label for="lowercase">Include Uppercase</label>
+            <input type="checkbox" id="uppercase" checked />
+          </div>
+          
+          <!--include lowercase-->
+          <div class="option">
+            <label for="lowercase">Include Lowercase</label>
+            <input type="checkbox" id="lowercase" checked />
+          </div>
+           
+          <!--include numbers-->
+          <div class="option">
+            <label for="numbers">Include Numbers</label>
+            <input type="checkbox" id="numbers" checked />
+          </div>
+         
+          <!--include Symbols-->
+          <div class="option">
+            <label for="symbols">Include Symbols</label>
+            <input type="checkbox" id="symbols" checked />
+          </div>
+     </div> 
+
+      <button id="generate-btn" onclick="generateAndSavePassword()">
+        <i class="fas fa-key"></i>
+        Generate Password
+     </button>
+     
+    <div class="strength-container">
+         <p>Password Strength: <span id="strength-label">Medium</span> </p>
+       
+         <div class="strength-meter">
+            <div class="strength-bar">
+            </div>
+         </div>
+     
+        <div id="strength-message"></div>
+        </div>
+         <div id="password-feedback">
+            <p id="entropyDisplay">🛡️ Entropy: <span id="entropyValue"></span> bits</p>
+            <p id="commonWarning"></p>
+          </div>
+
+          <a href="https://www.security.org/how-secure-is-my-password"  style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+            Password Crack Checker
+          </a>
+ 
+          
+          <div class="reuse-check-section">
+  <label for="customPassword">🔍 Enter your own password to check reuse:</label>
+  <input type="text" id="customPassword" placeholder="Type your own password">
+  <button onclick="checkUserPassword()">Check Password</button>
+  
+  <p id="customPasswordFeedback"></p>
+</div>
+
+<a href="temp.html" 
+  style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+  🔒 Generate a Temporary Password (10 min)
+</a>
+
+   </div>
+    
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Media Password Generator</title>
+  <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Media Password Generator</h1>
+      <button id="theme-toggle" title="Toggle Theme">
+        <img src="https://img.icons8.com/ios-filled/24/moon-symbol.png" alt="theme icon" />
+      </button>
+    </header>
+
+    <div class="form-group">
+      <label for="platform">Choose Platform:</label>
+      <select id="platform">
+        <option value="LinkedIn" data-icon="logos/linkedin.png">LinkedIn</option>
+        <option value="Instagram" data-icon="logos/instagram.png">Instagram</option>
+        <option value="Twitter" data-icon="logos/twitter.png">Twitter</option>
+        <option value="Snapchat" data-icon="logos/snapchat.png">Snapchat</option>
+        <option value="Reddit" data-icon="logos/reddit.png">Reddit</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="length">Password Length: <span id="length-value">12</span></label>
+      <input type="range" id="length" min="8" max="32" value="12"/>
+    </div>
+
+    <div class="form-group">
+      <button id="generate">Generate Password</button>
+    </div>
+
+    <div class="form-group">
+      <input type="text" id="password" readonly placeholder="Your password will appear here..." />
+      <button id="copy">📋 Copy</button>
+    </div>
+
+    <div class="form-group">
+      <label>Password Strength: <span id="strength">-</span></label>
+      <progress id="strength-meter" value="0" max="100"></progress>
+    </div>
+
+    <div class="form-group">
+      <label>Password Entropy: <span id="entropy">-</span> bits</label>
+    </div>
+
+    <div class="form-group">
+      <button id="save">💾 Save to History</button>
+    </div>
+
+    <div class="history">
+      <h2>Password History</h2>
+      <ul id="history-list"></ul>
+    </div>
+  </div>
+
+  <script src="script1.js"></script>
+</body>
+</html>

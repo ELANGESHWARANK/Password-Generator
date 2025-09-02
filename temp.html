@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Temporary Password Generator</title>
+  <style>
+    @import url(https://fonts.googleapis.com/css?family=Montserrat:100,200,300,regular,500,600,700,800,900,100italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
+
+  :root
+{
+    --primary-color: #2b5876;
+    --secondary-color: #4e4376;
+    --weak-color: #fc8181;
+    --medium-color: #fbd38d;
+    --strong-color: #68d391;
+}
+
+body {
+    background:linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+     margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  .container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #ffffff; /* white box */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  button {
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  #tempPassword {
+    font-size: 18px;
+    color: #1d3557;
+    margin-top: 10px;
+    display: block;
+  }
+
+  .countdown {
+    margin-top: 10px;
+    color: red;
+    font-weight: bold;
+  }
+
+  a {
+    display: inline-block;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>⏳ Temporary Password Generator</h2>
+    <button onclick="generateTempPassword()">Generate Password</button>
+    <p><strong>Temporary Password:</strong> <span id="tempPassword"></span></p>
+    <p class="countdown" id="countdownTimer"></p>
+    <a href="index.html" style="display: inline-block; padding: 10px 20px; background-color: red; color: white; text-decoration: none; border-radius: 5px;">← Back to Main Generator</a>
+  </div>
+  <center>
+  <a href="signup.html" style="display: inline-block; padding: 10px 20px; background-color: red; color: white; text-decoration: none; border-radius: 5px;">LOGOUT</a>
+  </center>
+<br><br>
+
+<center>
+<a href="new.html" style="display: inline-block; padding: 10px 20px; background-color: blue; color: white; text-decoration: none; border-radius: 5px;">MEDIA PASSWORD GENERATOR</a>
+</center>
+    
+
+  <script>
+    let countdownInterval;
+
+    function generateTempPassword() {
+      const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*!";
+      let password = "";
+      for (let i = 0; i < 12; i++) {
+        password += charset.charAt(Math.floor(Math.random() * charset.length));
+      }
+
+      document.getElementById("tempPassword").textContent = password;
+
+      clearInterval(countdownInterval);
+      let timeLeft = 600; 
+
+      countdownInterval = setInterval(() => {
+        if (timeLeft <= 0) {
+          clearInterval(countdownInterval);
+          document.getElementById("tempPassword").textContent = "⛔ Expired";
+          document.getElementById("countdownTimer").textContent = "Password expired!";
+        } else {
+          const mins = Math.floor(timeLeft / 60);
+          const secs = timeLeft % 60;
+          document.getElementById("countdownTimer").textContent = 
+            `⏱️ Expires in: ${mins}:${secs < 10 ? '0' + secs : secs}`;
+          timeLeft--;
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
